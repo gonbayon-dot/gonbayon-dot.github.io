@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rutavia | Software de ruteo y hojas de ruta para pymes de transporte</title>
+<meta name="description" content="Rutavia arma los viajes de reparto de tu empresa en minutos: optimiza rutas con varios vehículos, respeta ventanas horarias, calcula costos y genera la hoja de ruta para el chofer. Probá la demo gratis.">
+<meta name="keywords" content="software de ruteo, ruteador, optimización de rutas, hoja de ruta, planificación de repartos, pymes de transporte, distribución, logística, última milla, ventanas horarias">
+<link rel="canonical" href="https://gonbayon-dot.github.io/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#0e1b2e">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Rutavia">
+<meta property="og:title" content="Rutavia: menos kilómetros, más entregas">
+<meta property="og:description" content="Rutavia arma los viajes de reparto de tu empresa en minutos: optimiza rutas con varios vehículos, respeta ventanas horarias, calcula costos y genera la hoja de ruta para el chofer. Probá la demo gratis.">
+<meta property="og:url" content="https://gonbayon-dot.github.io/">
+<meta property="og:image" content="https://gonbayon-dot.github.io/og-image.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Rutavia: menos kilómetros, más entregas">
+<meta name="twitter:description" content="Rutavia arma los viajes de reparto de tu empresa en minutos: optimiza rutas con varios vehículos, respeta ventanas horarias, calcula costos y genera la hoja de ruta para el chofer. Probá la demo gratis.">
+<meta name="twitter:image" content="https://gonbayon-dot.github.io/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "Rutavia", "url": "https://gonbayon-dot.github.io/", "logo": "https://gonbayon-dot.github.io/logo.png", "slogan": "Menos kilómetros, más entregas.", "contactPoint": {"@type": "ContactPoint", "telephone": "+54-9-11-3176-3801", "contactType": "sales", "areaServed": "AR", "availableLanguage": "es"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Rutavia", "url": "https://gonbayon-dot.github.io/", "inLanguage": "es-AR"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Rutavia", "applicationCategory": "BusinessApplication", "applicationSubCategory": "Ruteo y planificación de repartos", "operatingSystem": "Web", "description": "Rutavia arma los viajes de reparto de tu empresa en minutos: optimiza rutas con varios vehículos, respeta ventanas horarias, calcula costos y genera la hoja de ruta para el chofer. Probá la demo gratis.", "url": "https://gonbayon-dot.github.io/", "image": "https://gonbayon-dot.github.io/og-image.png", "inLanguage": "es", "featureList": ["Optimización de rutas con varios vehículos", "Ventanas horarias por cliente", "Control de carga y volumen", "Importación de pedidos desde Excel", "Costos y tarifario por zonas", "Desvíos por cortes de calle", "Hoja de ruta en PDF"]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Qué es Rutavia?", "acceptedAnswer": {"@type": "Answer", "text": "Rutavia es un software de ruteo para pymes de transporte y distribución. Arma los viajes del día, ordena las paradas para recorrer menos kilómetros y genera la hoja de ruta para cada chofer."}}, {"@type": "Question", "name": "¿Tengo que instalar algo?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rutavia funciona en el navegador, desde la computadora o el celular."}}, {"@type": "Question", "name": "¿Sirve si tengo un solo vehículo?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Podés usarlo con un vehículo o con toda tu flota; con varios vehículos reparte los pedidos según la carga y el volumen de cada uno."}}, {"@type": "Question", "name": "¿Puedo cargar mis pedidos desde Excel?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Subís tu planilla de pedidos y ves una vista previa antes de confirmar."}}, {"@type": "Question", "name": "¿Funciona fuera de Argentina?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. Está pensado para empresas de Argentina y de cualquier país donde haya repartos que planificar."}}, {"@type": "Question", "name": "¿Cuánto cuesta?", "acceptedAnswer": {"@type": "Answer", "text": "Estamos sumando las primeras empresas con precio especial de lanzamiento. Dejanos tus datos y te enviamos la propuesta para tu operación."}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but sober: a B2B product launch for logistics pymes
+   IDEA a dispatcher's route board at night: navy map, glowing cyan-to-green route like the logo
+   PICTURE hero map of a tangled route vs the optimized one; below, the real v1 ruteador working live
+   COLOUR navy ground (logo), cyan to green gradient, white sections below
+   TYPE Montserrat 800 (logo lettering) + Inter
+   LAYOUT laptop: title left, map right; demo inputs left, result right; phone: everything stacked */
+/* MARCA: cambiar estos 4 colores cambia la paleta de toda la página. Nombre y lema: ver BRAND en el script. */
+:root{--navy:#0e1b2e;--navy2:#13253d;--cyan:#22c7f0;--green:#2bc48a}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1424);--ink:light-dark(#0e1b2e,#e8eef6);--soft:light-dark(#4a5a70,#a9b6c8);--line:light-dark(#dbe3ec,#22354f);--panel:light-dark(#f3f7fb,#102038);--accent:light-dark(#0a7f9f,#3fd3f5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0}
+.band{padding-block:clamp(44px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--navy);color:#eef4fb}
+.tint{background:var(--panel);border-block:1px solid var(--line)}
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 20px)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;max-width:1240px;margin:0 auto 40px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:800 22px Montserrat,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.brand img{width:45px;height:36px}
+nav .links{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+nav .links a{color:#c7d4e4;text-decoration:none;font-weight:500}
+nav .links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:999px;border:0;font:700 16px Inter,sans-serif;text-decoration:none;cursor:pointer;background:linear-gradient(90deg,var(--cyan),var(--green));color:#06202a}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid #3a5272}
+.btn.line{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+nav .links a.btn{color:#06202a;min-height:40px;padding:0 18px;font-size:15px}
+.heroGrid{display:grid;gap:clamp(24px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+.lead h1{font-size:clamp(36px,5.2vw,58px);font-weight:800;max-width:13ch}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead p{font-size:18px;color:#c7d4e4;max-width:34em;margin:20px 0 28px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.facts{display:flex;gap:16px 24px;flex-wrap:wrap;margin-top:34px;padding-top:22px;border-top:1px solid #253a57;color:#a9bad0;font-size:15px}
+.facts b{display:block;color:#fff;font:700 17px Montserrat,sans-serif}
+.map{position:relative;border-radius:18px;background:var(--navy2);border:1px solid #22385a;overflow:hidden;aspect-ratio:600/530}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{position:absolute;left:14px;bottom:14px;right:14px;display:flex;gap:10px;flex-wrap:wrap}
+.chip{background:rgba(9,20,36,.86);border:1px solid #2a4264;border-radius:10px;padding:8px 12px;font-size:14px;color:#dbe6f3;display:flex;align-items:center;gap:8px}
+.chip i{display:inline-block;width:22px;height:4px;border-radius:2px}
+.tag{position:absolute;top:14px;left:14px;font-size:13px;color:#9fb2ca}
+@media(min-width:900px){.heroGrid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center}}
+.sec h2{font-size:clamp(28px,3.6vw,40px);max-width:22ch}
+.intro{color:var(--soft);font-size:17px;max-width:42em;margin:14px 0 32px}
+.pill{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;margin-bottom:12px;background:color-mix(in srgb,var(--green) 18%,transparent);color:light-dark(#0b6b4a,#6fe3b6)}
+.pill.soon{background:color-mix(in srgb,var(--cyan) 16%,transparent);color:var(--accent)}
+/* demo */
+.demo{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.demo{grid-template-columns:minmax(0,4fr) minmax(0,6fr);align-items:start}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:clamp(16px,2.4vw,24px)}
+.card h3{font-size:20px;margin-bottom:12px}
+.card label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.demo textarea{width:100%;min-height:230px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical}
+.demo input[type=number]{width:100%;font:16px Inter,sans-serif;color:var(--ink);background:var(--panel);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:16px}
+.check{display:flex;gap:10px;align-items:center;margin-top:14px}
+.check input{width:20px;height:20px;accent-color:var(--green)}
+.check label{margin:0;font-weight:500}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.derr{color:light-dark(#b3261e,#ff8a80);font-weight:500;margin-top:10px}
+.derr:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.stats div{background:var(--panel);border-radius:12px;padding:12px 14px}
+.stats b{display:block;font:800 clamp(24px,3vw,32px)/1.05 Montserrat,sans-serif;white-space:nowrap}
+.stats div:last-child b{color:light-dark(#0b8a5e,#4ee0a6)}
+.stats span{color:var(--soft);font-size:14px}
+.dmap{position:relative;height:300px;border-radius:12px;background:var(--navy);overflow:hidden;margin-bottom:14px}
+.dmap svg{position:absolute;inset:0;width:100%;height:100%}
+.legs{list-style:none;margin:0;padding:0;max-height:300px;overflow:auto}
+.legs li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line)}
+.legs li:first-child{border-top:0}
+.legs .n{flex:0 0 28px;font:800 17px Montserrat,sans-serif;color:var(--accent)}
+.legs .t{flex:1;overflow-wrap:anywhere}
+.legs .d{color:var(--soft);font-size:14px;white-space:nowrap}
+.note{color:var(--soft);font-size:14px;margin:12px 0 0}
+.vid{display:grid;gap:clamp(24px,4vw,48px);grid-template-columns:minmax(0,1fr);align-items:center}
+@media(min-width:960px){.vid{grid-template-columns:minmax(0,4fr) minmax(0,7fr)}}
+.vid video{width:100%;aspect-ratio:16/9;border-radius:16px;background:var(--navy);border:1px solid var(--line);display:block}
+.chap{margin:0;padding-left:22px;display:grid;gap:6px;font-weight:500}
+.chap li::marker{color:var(--accent);font-weight:800}
+.faq{display:grid;gap:12px;max-width:900px}
+.faq details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.faq summary{cursor:pointer;font:700 17px Montserrat,Inter,sans-serif;list-style-position:outside}
+.faq p{margin:10px 0 0;color:var(--soft)}
+footer nav{margin:0;gap:18px}
+footer a{color:#c7d4e4}
+.wafab{position:fixed;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:20}
+.wafab:hover{filter:brightness(1.07)}
+/* features */
+.feats{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.feat svg{width:44px;height:44px;margin-bottom:12px}
+.feat h3{font-size:19px;margin-bottom:6px}
+.feat p{margin:0;color:var(--soft)}
+/* roadmap */
+.road{display:grid;gap:22px;grid-template-columns:minmax(0,1fr);position:relative;list-style:none;margin:0;padding:0}
+.road li{position:relative;padding-left:60px}
+.road .dot{position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;border:4px solid var(--cyan);display:grid;place-items:center;font:800 17px Montserrat,sans-serif;color:var(--accent);background:var(--bg)}
+.road li:nth-child(n+2) .dot{border-color:#27c6bc}.road li:nth-child(n+4) .dot{border-color:var(--green)}
+.road h3{font-size:18px;margin:8px 0 4px}
+.road p{margin:0;color:var(--soft);font-size:15px}
+.road::before{content:"";position:absolute;left:19px;top:21px;bottom:21px;width:4px;border-radius:2px;background:linear-gradient(180deg,var(--cyan),var(--green))}
+@media(min-width:1000px){.road{grid-template-columns:repeat(4,minmax(0,1fr))}.road::before{left:21px;right:calc(25% - 27px);top:19px;bottom:auto;height:4px;width:auto;background:linear-gradient(90deg,var(--cyan),var(--green))}.road li{padding-left:0;padding-top:60px}}
+.later{margin-top:36px;padding-top:24px;border-top:1px dashed var(--line);display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center}
+.later b{margin-right:6px}
+.later span{border:1.5px dashed var(--line);border-radius:999px;padding:7px 14px;color:var(--soft);font-weight:500}
+.who{display:flex;flex-wrap:wrap;gap:10px}
+.who span{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 16px;font-weight:500}
+/* contact */
+.contact{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.contact{grid-template-columns:minmax(0,4fr) minmax(0,6fr)}}
+.contact h2{font-size:clamp(30px,3.8vw,44px)}
+.contact .side p{color:#c7d4e4;font-size:17px}
+.contact ul{padding:0;margin:22px 0 0;list-style:none;display:grid;gap:12px}
+.contact li{display:flex;gap:12px;color:#dbe6f3}
+.contact li::before{content:"";flex:none;width:12px;height:12px;margin-top:7px;border-radius:50%;border:3px solid var(--green)}
+form,.done{background:#fff;color:#0e1b2e;border-radius:18px;padding:clamp(20px,3vw,32px);display:grid;gap:16px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.f{display:grid;gap:6px}.full{grid-column:1/-1}
+form label,form legend{font-weight:600;font-size:15px}
+form label em{color:#0a8fb3;font-style:normal}
+form input:not([type=checkbox]),form select,form textarea{font:16px Inter,sans-serif;color:#0e1b2e;background:#f6f9fc;border:1.5px solid #c9d5e3;border-radius:10px;padding:11px 12px;width:100%}
+form textarea{min-height:90px;resize:vertical}
+fieldset{border:0;margin:0;padding:0}
+legend{padding:0;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
+.opts label{display:flex;gap:10px;align-items:center;font-weight:500;background:#f6f9fc;border:1.5px solid #dbe3ec;border-radius:10px;padding:9px 12px;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:#139a6c;flex:none}
+.err{color:#c0392b;font-size:14px}
+.err:empty{display:none}
+.formFoot{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.formFoot small{color:#5b6b80;font-size:13px;flex:1 1 220px}
+.done{grid-template-columns:1fr}
+.done h3{font-size:26px}
+@media(max-width:600px){form{grid-template-columns:minmax(0,1fr)}nav .links a.hideS{display:none}.stats b{font-size:22px}}
+footer{background:#08121f;color:#9fb2ca;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer .brand{font-size:18px}
+@media(prefers-reduced-motion:reduce){.truck{display:none}}
+@media(max-width:600px){.chip{font-size:12px;padding:5px 8px}.legend{left:8px;bottom:8px;gap:6px}.tag{top:8px;left:10px;font-size:12px}}
+</style>
+</head>
+<body>
+
+<header class="band dark hero">
+  <nav>
+    <a class="brand" href="#top"><img class="logo" alt=""><span data-b="name">Rutavia</span></a>
+    <div class="links">
+      <a class="hideS" href="/rutavia-ruteador/">Demo completa</a>
+      <a class="hideS" href="#video">Video</a>
+      <a class="hideS" href="#proximo">Lo que viene</a>
+      <a class="btn" href="#contacto">Acceso anticipado</a>
+    </div>
+  </nav>
+  <div class="wrap heroGrid" id="top">
+    <div class="lead">
+      <h1><span data-b="s1">Menos kilómetros,</span> <span class="grad" data-b="s2">más entregas.</span></h1>
+      <p><span data-b="name">Rutavia</span> es el software de ruteo para pymes de transporte y distribución: arma los viajes del día, ordena las paradas para recorrer menos kilómetros y genera la hoja de ruta de cada chofer. Probá la demo gratis, sin registrarte.</p>
+      <div class="ctas">
+        <a class="btn" href="/rutavia-ruteador/">Probar la demo completa</a>
+        <a class="btn ghost" href="#video">Ver el video</a>
+      </div>
+      <div class="facts">
+        <div><b>Hasta 80 paradas</b>por ruta</div>
+        <div><b>Web y celular</b>sin instalar nada</div>
+        <div><b>Cualquier país</b>trabaja con coordenadas</div>
+      </div>
+    </div>
+    <div class="map" aria-label="Ejemplo: la misma jornada de 8 entregas con una ruta desordenada y con la ruta ordenada">
+      <svg id="mapSvg" viewBox="0 -30 600 530" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg>
+      <div class="tag">Ejemplo ilustrativo · jornada de 8 entregas</div>
+      <div class="legend">
+        <span class="chip"><i style="background:#5d7392"></i>Ruta armada a mano</span>
+        <span class="chip"><i style="background:linear-gradient(90deg,var(--cyan),var(--green))"></i>Ruta ordenada</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band sec" id="video">
+  <div class="wrap vid">
+    <div>
+      <h2>Mirá cómo funciona</h2>
+      <p class="intro">Un recorrido narrado de dos minutos por el módulo completo, sobre un mapa real: de la carga de datos a la hoja de ruta del chofer.</p>
+      <ol class="chap">
+        <li>Clientes, depósitos, vehículos y tarifas</li>
+        <li>Importar pedidos desde Excel</li>
+        <li>Armado automático de viajes</li>
+        <li>Corte de calle y desvío</li>
+        <li>Confirmación y hoja de ruta en PDF</li>
+        <li>Envío al chofer</li>
+      </ol>
+      <div class="btns"><a class="btn" href="/rutavia-ruteador/">Probar la demo completa</a></div>
+    </div>
+    <video controls playsinline preload="metadata" poster="/media/demo-poster.jpg" aria-label="Video demo del ruteador de Rutavia"><source src="/media/demo.mp4" type="video/mp4"></video>
+  </div>
+</section>
+
+<section class="band sec tint" id="demo">
+  <div class="wrap">
+    <span class="pill">Disponible hoy</span>
+    <h2>Probalo con tus paradas</h2>
+    <p class="intro">Pegá una parada por línea, ajustá la velocidad y el tiempo de entrega, y calculá. Ya está cargado un ejemplo de reparto en Buenos Aires. ¿Querés ver el módulo entero? <a href="/rutavia-ruteador/" style="color:var(--accent);font-weight:600">Abrí la demo completa del ruteador</a>.</p>
+    <div class="demo">
+      <div class="card">
+        <label for="stops">Paradas: nombre, latitud, longitud</label>
+        <textarea id="stops" spellcheck="false" autocomplete="off"></textarea>
+        <p class="hint">La primera línea es el punto de partida. Para copiar coordenadas desde Google Maps, mantené apretado un punto del mapa.</p>
+        <div class="two">
+          <div><label for="speed">Velocidad media (km/h)</label><input id="speed" type="number" min="5" max="120" value="30"></div>
+          <div><label for="svc">Minutos por parada</label><input id="svc" type="number" min="0" max="240" value="10"></div>
+        </div>
+        <div class="check"><input id="ret" type="checkbox" checked><label for="ret">Volver al punto de partida</label></div>
+        <div class="btns"><button class="btn" id="go" type="button">Calcular ruta</button><button class="btn line" id="ex" type="button">Cargar ejemplo</button><a class="btn line" href="/rutavia-ruteador/">Demo completa</a></div>
+        <div class="derr" id="derr" role="alert"></div>
+      </div>
+      <div class="card" id="out">
+        <h3>Ruta sugerida</h3>
+        <div class="stats">
+          <div><b id="km">–</b><span>kilómetros</span></div>
+          <div><b id="tm">–</b><span>tiempo total</span></div>
+          <div><b id="sv">–</b><span>ahorro vs. tu orden</span></div>
+        </div>
+        <div class="dmap" id="dmap" aria-label="Esquema de la ruta sugerida"></div>
+        <ol class="legs" id="legs"></ol>
+        <div class="btns"><a class="btn" id="gm" href="https://www.google.com/maps">Abrir en Google Maps</a><button class="btn line" id="copy" type="button">Copiar ruta</button></div>
+        <p class="note" id="cmsg"></p>
+        <p class="note">Esta prueba rápida usa un solo vehículo y distancias en línea recta multiplicadas por 1,3. La demo completa suma varios vehículos, ventanas horarias, costos y hoja de ruta. Google Maps admite unas 10 paradas por enlace.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band sec" id="hoy">
+  <div class="wrap">
+    <h2>Software de ruteo: lo que ya hace hoy</h2>
+    <p class="intro">Del pedido a la hoja de ruta en una sola herramienta. Todo esto ya funciona en la <a href="/rutavia-ruteador/" style="color:var(--accent);font-weight:600">demo completa</a>.</p>
+    <div class="feats" id="feats"></div>
+  </div>
+</section>
+
+<section class="band sec tint" id="proximo">
+  <div class="wrap">
+    <span class="pill soon">Próximamente</span>
+    <h2>Lo que viene, en este orden</h2>
+    <p class="intro">El próximo paso es llevar la ruta a la calle: el chofer, la entrega y tu cliente conectados. En el formulario podés votar lo que necesitás primero.</p>
+    <ol class="road" id="road"></ol>
+    <div class="later" id="later"><b>Más adelante</b></div>
+  </div>
+</section>
+
+<section class="band sec">
+  <div class="wrap">
+    <h2>Pensado para quienes despachan todos los días</h2>
+    <p class="intro">Si tenés vehículos en la calle y hoy las rutas se arman con planillas, WhatsApp y memoria, esto es para vos.</p>
+    <div class="who" id="who"></div>
+  </div>
+</section>
+
+<section class="band sec" id="preguntas">
+  <div class="wrap">
+    <h2>Preguntas frecuentes</h2>
+    <p class="intro">Lo que más nos consultan las empresas antes de probar Rutavia.</p>
+    <div class="faq">
+      <details><summary>¿Qué es Rutavia?</summary><p>Rutavia es un software de ruteo para pymes de transporte y distribución. Arma los viajes del día, ordena las paradas para recorrer menos kilómetros y genera la hoja de ruta para cada chofer.</p></details>
+      <details><summary>¿Tengo que instalar algo?</summary><p>No. Rutavia funciona en el navegador, desde la computadora o el celular.</p></details>
+      <details><summary>¿Sirve si tengo un solo vehículo?</summary><p>Sí. Podés usarlo con un vehículo o con toda tu flota; con varios vehículos reparte los pedidos según la carga y el volumen de cada uno.</p></details>
+      <details><summary>¿Puedo cargar mis pedidos desde Excel?</summary><p>Sí. Subís tu planilla de pedidos y ves una vista previa antes de confirmar.</p></details>
+      <details><summary>¿Funciona fuera de Argentina?</summary><p>Sí. Está pensado para empresas de Argentina y de cualquier país donde haya repartos que planificar.</p></details>
+      <details><summary>¿Cuánto cuesta?</summary><p>Estamos sumando las primeras empresas con precio especial de lanzamiento. Dejanos tus datos y te enviamos la propuesta para tu operación.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="contacto">
+  <div class="wrap contact">
+    <div class="side">
+      <h2>Sumate al acceso anticipado</h2>
+      <p>Estamos sumando las primeras empresas para probar <span data-b="name">Rutavia</span> con rutas reales. Dejanos tus datos y contanos qué necesitás primero.</p>
+      <p class="wa-line">¿Preferís hablar ya? <a href="https://wa.me/5491131763801?text=Hola%2C%20quiero%20conocer%20Rutavia" style="color:#7fe3bd;font-weight:600">Escribinos por WhatsApp al +54 9 11 3176-3801</a></p>
+      <ul>
+        <li>Demo con tus propias direcciones</li>
+        <li>Precio especial de lanzamiento para las primeras empresas</li>
+        <li>Tu voto define qué se construye primero</li>
+      </ul>
+    </div>
+    <div id="formBox">
+      <form id="leadForm" novalidate style="position:relative">
+        <div class="f"><label for="nombre">Nombre <em>*</em></label><input id="nombre" autocomplete="name"></div>
+        <div class="f"><label for="email">Email <em>*</em></label><input id="email" type="email" autocomplete="email"></div>
+        <div class="f"><label for="empresa">Empresa</label><input id="empresa" autocomplete="organization"></div>
+        <div class="f"><label for="tel">WhatsApp o teléfono</label><input id="tel" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="pais">País</label><select id="pais"></select></div>
+        <div class="f"><label for="flota">Vehículos en la calle</label><select id="flota"></select></div>
+        <div class="f full"><label for="rubro">Rubro</label><select id="rubro"></select></div>
+        <fieldset class="full"><legend>¿Qué necesitarías primero?</legend><div class="opts" id="prio"></div></fieldset>
+        <div class="f full"><label for="msg">¿Cómo arman las rutas hoy?</label><textarea id="msg" placeholder="Por ejemplo: 3 camionetas, 40 entregas por día, rutas en una planilla"></textarea></div>
+        <input type="text" id="hp" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+        <div class="err full" id="err" role="alert"></div>
+        <div class="formFoot full"><button class="btn" type="submit" id="send">Quiero que me contacten</button><small>Usamos tus datos solo para contactarte sobre este producto.</small></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<a class="wafab" href="https://wa.me/5491131763801?text=Hola%2C%20quiero%20conocer%20Rutavia" aria-label="Escribinos por WhatsApp"><svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><path fill="#fff" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.2 1.3 3.4c.2.2 2.3 3.6 5.7 5 2.1.9 2.9 1 4 .8.6-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5 0-.2-.2-.3-.5-.4z"/></svg></a>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap">
+    <span class="brand"><img class="logo" alt=""><span data-b="name">Rutavia</span></span>
+    <nav class="links" aria-label="Pie"><a href="#video">Video</a><a href="/rutavia-ruteador/">Demo completa</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://wa.me/5491131763801">WhatsApp +54 9 11 3176-3801</a></nav>
+    <span><span data-b="inst">Rutas inteligentes, control sin fronteras</span> · © 2026 <span data-b="name">Rutavia</span></span>
+  </div>
+</footer>
+
+<script>
+{
+/* MARCA: cambiar acá nombre, lema y logo actualiza toda la página. */
+const BRAND={name:'Rutavia',s1:'Menos kilómetros,',s2:'más entregas.',inst:'Rutas inteligentes, control sin fronteras',logo:'/logo.png'};
+BRAND.slogan=BRAND.s1+' '+BRAND.s2;BRAND.slogan_en='Fewer miles, more deliveries.';
+document.querySelectorAll('[data-b]').forEach(el=>{el.textContent=BRAND[el.dataset.b]});
+document.querySelectorAll('img.logo').forEach(el=>{el.src=BRAND.logo});
+
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const G=k=>`<defs><linearGradient id="g_${k}" gradientUnits="userSpaceOnUse" x1="0" y1="44" x2="44" y2="0"><stop offset="0" style="stop-color:var(--cyan)"/><stop offset="1" style="stop-color:var(--green)"/></linearGradient></defs>`;
+
+/* Lo que hace hoy (v1) */
+const feats=[
+  ['Armado automático de viajes','Reparte los pedidos entre tus vehículos y ordena cada recorrido para hacer menos kilómetros.','route'],
+  ['Carga y volumen','Respeta los kilos y metros cúbicos de cada vehículo, con el porcentaje de ocupación a la vista.','box'],
+  ['Ventanas horarias','Cada cliente con su franja de recepción, y el horario estimado de llegada a cada parada.','clock'],
+  ['Importar desde Excel','Subís tu planilla de pedidos y ves una vista previa antes de confirmar.','sheet'],
+  ['Clientes, depósitos y vehículos','Tus datos maestros cargados una vez y listos para cada día de reparto.','list'],
+  ['Costos y tarifario','Costo y tarifa de cada viaje según zonas y parámetros que definís vos.','down'],
+  ['Cortes de calle y desvíos','Marcás un corte y la ruta se recalcula con el desvío.','alert'],
+  ['Hoja de ruta en PDF','Lista para imprimir o mandar al chofer, con enlace a Google Maps.','phone'],
+  ['Sin instalar nada','Funciona en el navegador, en la compu o en el celular.','gear']
+];
+const ic={
+  route:'<circle cx="10" cy="34" r="5"/><circle cx="34" cy="10" r="5"/><path d="M14 31 C24 26 18 18 29 13"/>',
+  clock:'<circle cx="22" cy="22" r="16"/><path d="M22 13v9l6 4"/>',
+  down:'<path d="M8 12l10 10 6-6 12 14"/><path d="M28 30h8v-8"/>',
+  list:'<circle cx="10" cy="12" r="3"/><circle cx="10" cy="22" r="3"/><circle cx="10" cy="32" r="3"/><path d="M18 12h18M18 22h18M18 32h12"/>',
+  phone:'<rect x="13" y="5" width="18" height="34" rx="4"/><path d="M19 33h6"/>',
+  box:'<path d="M8 15l14-7 14 7v15l-14 7-14-7z"/><path d="M8 15l14 7 14-7M22 22v15"/>',
+  sheet:'<rect x="8" y="6" width="28" height="32" rx="3"/><path d="M8 16h28M8 26h28M18 6v32"/>',
+  alert:'<path d="M22 6l17 30H5z"/><path d="M22 17v9M22 31v1"/>',
+  gear:'<path d="M8 14h20M34 14h2M8 30h4M18 30h18"/><circle cx="31" cy="14" r="3.5"/><circle cx="15" cy="30" r="3.5"/>'
+};
+$('feats').innerHTML=feats.map(([t,d,k])=>`<div class="feat"><svg viewBox="0 0 44 44" fill="none" stroke="url(#g_${k})" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${G(k)}${ic[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
+
+/* Lo que viene */
+const road=[
+  ['App para choferes','El chofer ve su recorrido en el celular, parada por parada.'],
+  ['Confirmación digital de entrega','Foto, firma y comentario en cada parada, sin papeles.'],
+  ['Seguimiento en tiempo real','Ves dónde está cada vehículo y qué entregas quedan.'],
+  ['Aviso al cliente final','Tu cliente recibe la franja de llegada por WhatsApp o mail.']
+];
+const later=['Tablero de gestión del día','Historial y reportes','Direcciones por nombre en todo el mundo'];
+$('road').innerHTML=road.map(([t,d],i)=>`<li><div class="dot">${i+1}</div><h3>${t}</h3><p>${d}</p></li>`).join('');
+$('later').insertAdjacentHTML('beforeend',later.map(x=>`<span>${x}</span>`).join(''));
+$('prio').innerHTML=road.concat(later.map(x=>[x])).map(([t],i)=>`<label for="p${i}"><input type="checkbox" id="p${i}" value="${t}">${t}</label>`).join('');
+
+$('who').innerHTML=['Distribuidoras y mayoristas','Empresas de transporte','Operadores de entrega','Áreas de despacho','Fleteros y transportistas independientes','E‑commerce con reparto propio'].map(x=>`<span>${x}</span>`).join('');
+const opt=(id,arr)=>{$(id).innerHTML='<option value="">Elegí una opción</option>'+arr.map(x=>`<option>${x}</option>`).join('')};
+opt('pais',['Argentina','Uruguay','Chile','Paraguay','Bolivia','Perú','Colombia','México','España','Otro']);
+opt('flota',['1 a 3','4 a 10','11 a 30','Más de 30']);
+opt('rubro',['Distribución / mayorista','Transporte / logística','Operador de entregas','Delivery / e‑commerce','Servicio técnico','Otro']);
+
+/* Mapa del hero */
+const svg=$('mapSvg');
+const stops=[[90,330],[150,150],[250,250],[300,110],[390,300],[450,170],[530,90],[520,330]];
+const depot=[60,220],messy=[0,4,1,6,2,7,3,5],good=[0,2,1,3,5,6,7,4];
+const path=o=>'M'+depot+' '+o.map(i=>'L'+stops[i]).join(' ');
+const smooth=o=>{const p=[depot,...o.map(i=>stops[i])];let d='M'+p[0];for(let i=1;i<p.length;i++){const a=p[i-1],b=p[i],mx=(a[0]+b[0])/2;d+=` C${mx},${a[1]} ${mx},${b[1]} ${b[0]},${b[1]}`}return d};
+let grid='';for(let x=0;x<=600;x+=50)grid+=`<path d="M${x} -30V500"/>`;for(let y=0;y<=500;y+=50)grid+=`<path d="M0 ${y}H600"/>`;
+svg.innerHTML=`<defs><linearGradient id="rg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--cyan)"/><stop offset="1" style="stop-color:var(--green)"/></linearGradient></defs>
+<g stroke="#1b3152" stroke-width="1">${grid}</g>
+<path d="M0 395 C150 360 300 420 600 380" stroke="#1d3a5c" stroke-width="14" fill="none"/>
+<path d="M200 -30 C220 160 180 300 230 500" stroke="#1d3a5c" stroke-width="10" fill="none"/>
+<path d="${path(messy)}" fill="none" stroke="#5d7392" stroke-width="3" stroke-dasharray="7 7" stroke-linejoin="round"/>
+<path id="goodPath" d="${smooth(good)}" fill="none" stroke="url(#rg)" stroke-width="6" stroke-linecap="round"/>
+${stops.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="11" fill="#0e1b2e" style="stroke:var(${i<4?'--cyan':'--green'})" stroke-width="4"/>`).join('')}
+<rect x="${depot[0]-15}" y="${depot[1]-15}" width="30" height="30" rx="7" style="fill:var(--cyan)"/><path d="M${depot[0]-6} ${depot[1]+5}V${depot[1]-3}L${depot[0]} ${depot[1]-8}L${depot[0]+6} ${depot[1]-3}V${depot[1]+5}Z" fill="#0e1b2e"/>
+<g class="truck"><circle r="9" fill="#fff"/><circle r="15" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><animateMotion dur="9s" repeatCount="indefinite"><mpath href="#goodPath"/></animateMotion></g>`;
+
+/* Demo: ruteador v1 */
+const DEMO="Depósito Zona Norte, -34.5090, -58.4850\nCliente Flores, -34.6280, -58.4630\nCliente Recoleta, -34.5880, -58.3970\nCliente Villa Urquiza, -34.5730, -58.4880\nCliente San Telmo, -34.6210, -58.3720\nCliente Belgrano, -34.5627, -58.4565\nCliente Microcentro, -34.6040, -58.3790\nCliente Caballito, -34.6190, -58.4440\nCliente Palermo, -34.5780, -58.4300";
+const KEY='ruteador:stops',FACTOR=1.3,ta=$('stops');
+let last=null,lastDraw=null;
+try{ta.value=localStorage.getItem(KEY)||DEMO}catch(e){ta.value=DEMO}
+ta.addEventListener('input',()=>{try{localStorage.setItem(KEY,ta.value)}catch(e){}});
+$('ex').onclick=()=>{ta.value=DEMO;$('derr').textContent='';try{localStorage.setItem(KEY,DEMO)}catch(e){};calc()};
+const parse=()=>{
+  const pts=[],lines=ta.value.split(/\n/);
+  lines.forEach((raw,i)=>{const l=raw.trim();if(!l)return;
+    const p=l.split(/[;,\t]/).map(x=>x.trim());
+    const lng=parseFloat((p[p.length-1]||'').replace(',','.')),lat=parseFloat((p[p.length-2]||'').replace(',','.'));
+    if(p.length<2||isNaN(lat)||isNaN(lng)||Math.abs(lat)>90||Math.abs(lng)>180)throw new Error('Línea '+(i+1)+': revisá el formato (nombre, latitud, longitud).');
+    pts.push({name:p.slice(0,p.length-2).join(', ')||('Parada '+(pts.length+1)),lat,lng});});
+  if(pts.length<3)throw new Error('Cargá al menos 3 puntos: la partida y 2 paradas.');
+  if(pts.length>80)throw new Error('Por ahora se admiten hasta 80 puntos.');
+  return pts;
+};
+const hav=(a,b)=>{const R=6371,r=Math.PI/180,dl=(b.lat-a.lat)*r,dg=(b.lng-a.lng)*r;const x=Math.sin(dl/2)**2+Math.cos(a.lat*r)*Math.cos(b.lat*r)*Math.sin(dg/2)**2;return 2*R*Math.asin(Math.sqrt(x))*FACTOR};
+const cost=(r,D,ret)=>{let c=0;for(let i=0;i<r.length-1;i++)c+=D[r[i]][r[i+1]];if(ret)c+=D[r[r.length-1]][r[0]];return c};
+const solve=(D,n,ret)=>{
+  const left=[];let r=[0];for(let i=1;i<n;i++)left.push(i);
+  while(left.length){const cur=r[r.length-1];let bi=0;for(let i=1;i<left.length;i++)if(D[cur][left[i]]<D[cur][left[bi]])bi=i;r.push(left.splice(bi,1)[0])}
+  let best=cost(r,D,ret),imp=true;
+  while(imp){imp=false;for(let i=1;i<n-1;i++)for(let j=i+1;j<n;j++){const t=r.slice(0,i).concat(r.slice(i,j+1).reverse(),r.slice(j+1)),c=cost(t,D,ret);if(c<best-1e-9){r=t;best=c;imp=true}}}
+  return r;
+};
+const fmt=m=>{let h=Math.floor(m/60),mm=Math.round(m%60);if(mm===60){h++;mm=0}return h?h+' h '+mm+' min':mm+' min'};
+const nf=x=>x.toFixed(1).replace('.',',');
+const box=$('dmap');
+const draw=()=>{
+  if(!lastDraw)return;const {pts,r,ret}=lastDraw;
+  const W=box.clientWidth,H=box.clientHeight,P=30;
+  const la=pts.map(p=>p.lat),lo=pts.map(p=>p.lng);
+  const mnA=Math.min(...la),mxA=Math.max(...la),mnO=Math.min(...lo),mxO=Math.max(...lo);
+  const k=Math.cos((mnA+mxA)/2*Math.PI/180),dx=(mxO-mnO)*k||1e-4,dy=(mxA-mnA)||1e-4;
+  const sc=Math.min((W-2*P)/dx,(H-2*P)/dy),ox=(W-dx*sc)/2,oy=(H-dy*sc)/2;
+  const X=p=>ox+(p.lng-mnO)*k*sc,Y=p=>H-oy-(p.lat-mnA)*sc;
+  const seq=r.slice();if(ret)seq.push(r[0]);
+  const d=seq.map((i,n)=>(n?'L':'M')+X(pts[i]).toFixed(1)+' '+Y(pts[i]).toFixed(1)).join(' ');
+  let g=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><defs><linearGradient id="dg" x1="0" x2="1"><stop offset="0" style="stop-color:var(--cyan)"/><stop offset="1" style="stop-color:var(--green)"/></linearGradient></defs><path d="${d}" fill="none" stroke="url(#dg)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`;
+  r.forEach((i,n)=>{const x=X(pts[i]).toFixed(1),y=Y(pts[i]).toFixed(1),o=n===0;
+    g+=`<circle cx="${x}" cy="${y}" r="${o?13:11}" fill="${o?'#22c7f0':'#0e1b2e'}" style="${o?'fill:var(--cyan)':''}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${(+y+4.5).toFixed(1)}" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="800" font-size="13" fill="${o?'#0e1b2e':'#fff'}">${o?'P':n}</text>`});
+  box.innerHTML=g+'</svg>';
+};
+const ro=new ResizeObserver(draw);ro.observe(box);
+const calc=()=>{
+  $('derr').textContent='';$('cmsg').textContent='';
+  try{
+    const pts=parse(),n=pts.length,ret=$('ret').checked,D=[];
+    for(let i=0;i<n;i++){D.push([]);for(let j=0;j<n;j++)D[i].push(i===j?0:hav(pts[i],pts[j]))}
+    const orig=pts.map((_,i)=>i),r=solve(D,n,ret),km=cost(r,D,ret),k0=cost(orig,D,ret);
+    const sp=Math.max(5,parseFloat($('speed').value)||30),sv=Math.max(0,parseFloat($('svc').value)||0);
+    const mins=km/sp*60+sv*(n-1);
+    $('km').textContent=nf(km);$('tm').textContent=fmt(mins);
+    $('sv').textContent=Math.round(k0>0?Math.max(0,(k0-km)/k0*100):0)+'%';
+    lastDraw={pts,r,ret};draw();
+    let html='';const txt=[];
+    r.forEach((idx,m)=>{const leg=m?D[r[m-1]][idx]:0;
+      html+=`<li><span class="n">${m?m:'P'}</span><span class="t">${esc(pts[idx].name)}</span><span class="d">${m?nf(leg)+' km':'partida'}</span></li>`;
+      txt.push((m?m+'. ':'Partida: ')+pts[idx].name)});
+    if(ret){const b=D[r[r.length-1]][0];html+=`<li><span class="n">P</span><span class="t">Regreso a ${esc(pts[0].name)}</span><span class="d">${nf(b)} km</span></li>`;txt.push('Regreso a '+pts[0].name)}
+    $('legs').innerHTML=html;
+    const seq=r.slice();if(ret)seq.push(0);
+    $('gm').href='https://www.google.com/maps/dir/'+seq.map(i=>pts[i].lat+','+pts[i].lng).join('/');
+    last=txt.join('\n')+'\nTotal: '+nf(km)+' km, '+fmt(mins);
+  }catch(e){$('derr').textContent=e.message}
+};
+$('go').onclick=calc;
+$('copy').onclick=async()=>{if(!last)return;try{await navigator.clipboard.writeText(last);$('cmsg').textContent='Ruta copiada.'}catch(e){$('cmsg').textContent='No se pudo copiar. Seleccioná la lista y copiala a mano.'}};
+calc();
+
+/* Formulario */
+const form=$('leadForm'),err=$('err'),send=$('send');
+/* FORMULARIO: FORM_TO es el email (o el código que da FormSubmit al activarlo) que recibe las consultas. */
+const FORM_TO='__FORM_TO__';
+const WA='5491131763801';
+form.addEventListener('submit',async e=>{
+  e.preventDefault();err.textContent='';
+  const v=id=>$(id).value.trim();
+  const data={nombre:v('nombre'),email:v('email'),empresa:v('empresa'),telefono:v('tel'),pais:v('pais'),vehiculos:v('flota'),rubro:v('rubro'),prioridades:[...document.querySelectorAll('#prio input:checked')].map(x=>x.value).join(', '),mensaje:v('msg')};
+  if(!data.nombre){err.textContent='Contanos tu nombre.';$('nombre').focus();return}
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)){err.textContent='Revisá el email: parece incompleto.';$('email').focus();return}
+  if($('hp').value)return;
+  if(FORM_TO.startsWith('__')){
+    const lines=['Hola, quiero conocer Rutavia.','Nombre: '+data.nombre,'Email: '+data.email];
+    [['Empresa','empresa'],['Teléfono','telefono'],['País','pais'],['Vehículos','vehiculos'],['Rubro','rubro'],['Necesito primero','prioridades'],['Hoy','mensaje']].forEach(([l,k])=>{if(data[k])lines.push(l+': '+data[k])});
+    location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));return}
+  send.disabled=true;send.textContent='Enviando…';
+  try{
+    const r=await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
+      body:JSON.stringify({...data,_subject:'Nuevo contacto Rutavia: '+(data.empresa||data.nombre),_template:'table',_captcha:'false'})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw new Error(j.message||'error');
+    const fb=$('formBox');fb.innerHTML='';
+    const d=document.createElement('div');d.className='done';
+    const h=document.createElement('h3');h.textContent='¡Gracias, '+data.nombre.split(' ')[0]+'!';
+    const p=document.createElement('p');p.textContent='Recibimos tus datos. Te vamos a escribir a '+data.email+' para coordinar una demo.';
+    d.append(h,p);fb.append(d);
+  }catch(x){
+    err.textContent='No pudimos enviar tu consulta. Probá de nuevo en un momento.';
+    send.disabled=false;send.textContent='Quiero que me contacten';
+  }
+});
+}
+</script>
+
+</body>
+</html>
