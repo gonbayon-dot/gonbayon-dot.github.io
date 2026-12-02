@@ -370,7 +370,7 @@ const feats=[
   ['Costos y tarifario','Costo y tarifa de cada viaje según zonas y parámetros que definís vos.','down'],
   ['Cortes de calle y desvíos','Marcás un corte y la ruta se recalcula con el desvío.','alert'],
   ['Hoja de ruta en PDF','Lista para imprimir o mandar al chofer, con enlace a Google Maps.','phone'],
-  ['Sin instalar nada','Funciona en el navegador, en la compu o en el celular.','gear']
+  ['Domicilios geolocalizados','Cargás domicilio, localidad, provincia y CP; Rutavia ubica el punto en el mapa y valida que coincida.','pin']
 ];
 const ic={
   route:'<circle cx="10" cy="34" r="5"/><circle cx="34" cy="10" r="5"/><path d="M14 31 C24 26 18 18 29 13"/>',
@@ -381,6 +381,7 @@ const ic={
   box:'<path d="M8 15l14-7 14 7v15l-14 7-14-7z"/><path d="M8 15l14 7 14-7M22 22v15"/>',
   sheet:'<rect x="8" y="6" width="28" height="32" rx="3"/><path d="M8 16h28M8 26h28M18 6v32"/>',
   alert:'<path d="M22 6l17 30H5z"/><path d="M22 17v9M22 31v1"/>',
+  pin:'<path d="M22 40 C12 28 10 22 10 18 a12 12 0 0 1 24 0 c0 4 -2 10 -12 22z"/><circle cx="22" cy="18" r="4"/>',
   gear:'<path d="M8 14h20M34 14h2M8 30h4M18 30h18"/><circle cx="31" cy="14" r="3.5"/><circle cx="15" cy="30" r="3.5"/>'
 };
 $('feats').innerHTML=feats.map(([t,d,k])=>`<div class="feat"><svg viewBox="0 0 44 44" fill="none" stroke="url(#g_${k})" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${G(k)}${ic[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
@@ -392,7 +393,7 @@ const road=[
   ['Seguimiento en tiempo real','Ves dónde está cada vehículo y qué entregas quedan.'],
   ['Aviso al cliente final','Tu cliente recibe la franja de llegada por WhatsApp o mail.']
 ];
-const later=['Tablero de gestión del día','Historial y reportes','Direcciones por nombre en todo el mundo'];
+const later=['Tablero de gestión del día','Historial y reportes'];
 $('road').innerHTML=road.map(([t,d],i)=>`<li><div class="dot">${i+1}</div><h3>${t}</h3><p>${d}</p></li>`).join('');
 $('later').insertAdjacentHTML('beforeend',later.map(x=>`<span>${x}</span>`).join(''));
 $('prio').innerHTML=road.concat(later.map(x=>[x])).map(([t],i)=>`<label for="p${i}"><input type="checkbox" id="p${i}" value="${t}">${t}</label>`).join('');
