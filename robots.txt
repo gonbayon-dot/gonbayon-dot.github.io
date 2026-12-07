@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gonbayon-dot.github.io/sitemap.xml
+Sitemap: https://rutavia.com.ar/sitemap.xml
