@@ -182,7 +182,7 @@ footer .brand{font-size:18px}
   <nav>
     <a class="brand" href="#top"><img class="logo" alt=""><span data-b="name">Rutavia</span></a>
     <div class="links">
-      <a class="hideS" href="/rutavia-ruteador/">Demo completa</a>
+      <a class="hideS" href="/rutavia-ruteador/?demo">Demo completa</a>
       <a class="hideS" href="#video">Video</a>
       <a class="hideS" href="#proximo">Lo que viene</a>
       <a class="btn" href="#contacto">Acceso anticipado</a>
@@ -193,7 +193,7 @@ footer .brand{font-size:18px}
       <h1><span data-b="s1">Menos kilómetros,</span> <span class="grad" data-b="s2">más entregas.</span></h1>
       <p><span data-b="name">Rutavia</span> es el software de ruteo para pymes de transporte y distribución: arma los viajes del día, ordena las paradas para recorrer menos kilómetros y genera la hoja de ruta de cada chofer. Probá la demo gratis, sin registrarte.</p>
       <div class="ctas">
-        <a class="btn" href="/rutavia-ruteador/">Probar la demo completa</a>
+        <a class="btn" href="/rutavia-ruteador/?demo">Probar la demo completa</a>
         <a class="btn ghost" href="#video">Ver el video</a>
       </div>
       <div class="facts">
@@ -226,7 +226,7 @@ footer .brand{font-size:18px}
         <li>Confirmación y hoja de ruta en PDF</li>
         <li>Envío al chofer</li>
       </ol>
-      <div class="btns"><a class="btn" href="/rutavia-ruteador/">Probar la demo completa</a></div>
+      <div class="btns"><a class="btn" href="/rutavia-ruteador/?demo">Probar la demo completa</a></div>
     </div>
     <video controls playsinline preload="metadata" poster="/media/demo-poster.jpg" aria-label="Video demo del ruteador de Rutavia"><source src="/media/demo.mp4" type="video/mp4"></video>
   </div>
@@ -236,7 +236,7 @@ footer .brand{font-size:18px}
   <div class="wrap">
     <span class="pill">Disponible hoy</span>
     <h2>Probalo con tus paradas</h2>
-    <p class="intro">Pegá una parada por línea, ajustá la velocidad y el tiempo de entrega, y calculá. Ya está cargado un ejemplo de reparto en Buenos Aires. ¿Querés ver el módulo entero? <a href="/rutavia-ruteador/" style="color:var(--accent);font-weight:600">Abrí la demo completa del ruteador</a>.</p>
+    <p class="intro">Pegá una parada por línea, ajustá la velocidad y el tiempo de entrega, y calculá. Ya está cargado un ejemplo de reparto en Buenos Aires. ¿Querés ver el módulo entero? <a href="/rutavia-ruteador/?demo" style="color:var(--accent);font-weight:600">Abrí la demo completa del ruteador</a>.</p>
     <div class="demo">
       <div class="card">
         <label for="stops">Paradas: nombre, latitud, longitud</label>
@@ -247,7 +247,7 @@ footer .brand{font-size:18px}
           <div><label for="svc">Minutos por parada</label><input id="svc" type="number" min="0" max="240" value="10"></div>
         </div>
         <div class="check"><input id="ret" type="checkbox" checked><label for="ret">Volver al punto de partida</label></div>
-        <div class="btns"><button class="btn" id="go" type="button">Calcular ruta</button><button class="btn line" id="ex" type="button">Cargar ejemplo</button><a class="btn line" href="/rutavia-ruteador/">Demo completa</a></div>
+        <div class="btns"><button class="btn" id="go" type="button">Calcular ruta</button><button class="btn line" id="ex" type="button">Cargar ejemplo</button><a class="btn line" href="/rutavia-ruteador/?demo">Demo completa</a></div>
         <div class="derr" id="derr" role="alert"></div>
       </div>
       <div class="card" id="out">
@@ -270,7 +270,7 @@ footer .brand{font-size:18px}
 <section class="band sec" id="hoy">
   <div class="wrap">
     <h2>Software de ruteo: lo que ya hace hoy</h2>
-    <p class="intro">Del pedido a la hoja de ruta en una sola herramienta. Todo esto ya funciona en la <a href="/rutavia-ruteador/" style="color:var(--accent);font-weight:600">demo completa</a>.</p>
+    <p class="intro">Del pedido a la hoja de ruta en una sola herramienta. Todo esto ya funciona en la <a href="/rutavia-ruteador/?demo" style="color:var(--accent);font-weight:600">demo completa</a>.</p>
     <div class="feats" id="feats"></div>
   </div>
 </section>
@@ -345,7 +345,7 @@ footer .brand{font-size:18px}
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
     <span class="brand"><img class="logo" alt=""><span data-b="name">Rutavia</span></span>
-    <nav class="links" aria-label="Pie"><a href="#video">Video</a><a href="/rutavia-ruteador/">Demo completa</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://wa.me/5491131763801">WhatsApp +54 9 11 3176-3801</a><a href="/rutavia-ruteador/">Ingresar</a><a href="/terminos.html">Términos</a><a href="/privacidad.html">Privacidad</a><a href="/terminos.html#arrepentimiento">Botón de arrepentimiento</a></nav>
+    <nav class="links" aria-label="Pie"><a href="#video">Video</a><a href="/rutavia-ruteador/?demo">Demo completa</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><a href="https://wa.me/5491131763801">WhatsApp +54 9 11 3176-3801</a><a href="/rutavia-ruteador/?demo">Ingresar</a><a href="/terminos.html">Términos</a><a href="/privacidad.html">Privacidad</a><a href="/terminos.html#arrepentimiento">Botón de arrepentimiento</a></nav>
     <span><span data-b="inst">Rutas inteligentes, control sin fronteras</span> · © 2026 <span data-b="name">Rutavia</span></span>
   </div>
 </footer>
@@ -373,7 +373,10 @@ const feats=[
   ['Costos y tarifario','Costo y tarifa de cada viaje según zonas y parámetros que definís vos.','down'],
   ['Cortes de calle y desvíos','Marcás un corte y la ruta se recalcula con el desvío.','alert'],
   ['Hoja de ruta en PDF','Lista para imprimir o mandar al chofer, con enlace a Google Maps.','phone'],
-  ['Domicilios geolocalizados','Cargás domicilio, localidad, provincia y CP; Rutavia ubica el punto en el mapa y valida que coincida.','pin']
+  ['Domicilios geolocalizados','Cargás domicilio, localidad, provincia y CP; Rutavia ubica el punto en el mapa y valida que coincida.','pin'],
+  ['Tablero de ahorros','Cuánto ahorrás en pesos, kilómetros, gasoil, horas y CO2, y el gasto de flete contra la tarifa y tu margen.','down'],
+  ['Indicadores de entrega','Estado de las entregas, kilómetros y datos por ruta, con reporte listo para Excel.','chart'],
+  ['Tu cuenta y tus datos','Creás tu cuenta y tus clientes, vehículos y viajes quedan guardados para el día siguiente.','gear']
 ];
 const ic={
   route:'<circle cx="10" cy="34" r="5"/><circle cx="34" cy="10" r="5"/><path d="M14 31 C24 26 18 18 29 13"/>',
@@ -385,6 +388,7 @@ const ic={
   sheet:'<rect x="8" y="6" width="28" height="32" rx="3"/><path d="M8 16h28M8 26h28M18 6v32"/>',
   alert:'<path d="M22 6l17 30H5z"/><path d="M22 17v9M22 31v1"/>',
   pin:'<path d="M22 40 C12 28 10 22 10 18 a12 12 0 0 1 24 0 c0 4 -2 10 -12 22z"/><circle cx="22" cy="18" r="4"/>',
+  chart:'<path d="M8 36h28"/><path d="M13 30v-8M21 30V14M29 30V20"/>',
   gear:'<path d="M8 14h20M34 14h2M8 30h4M18 30h18"/><circle cx="31" cy="14" r="3.5"/><circle cx="15" cy="30" r="3.5"/>'
 };
 $('feats').innerHTML=feats.map(([t,d,k])=>`<div class="feat"><svg viewBox="0 0 44 44" fill="none" stroke="url(#g_${k})" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">${G(k)}${ic[k]}</svg><h3>${t}</h3><p>${d}</p></div>`).join('');
@@ -396,7 +400,7 @@ const road=[
   ['Seguimiento en tiempo real','Ves dónde está cada vehículo y qué entregas quedan.'],
   ['Aviso al cliente final','Tu cliente recibe la franja de llegada por WhatsApp o mail.']
 ];
-const later=['Tablero de gestión del día','Historial y reportes'];
+const later=['Tablero de gestión del día en vivo'];
 $('road').innerHTML=road.map(([t,d],i)=>`<li><div class="dot">${i+1}</div><h3>${t}</h3><p>${d}</p></li>`).join('');
 $('later').insertAdjacentHTML('beforeend',later.map(x=>`<span>${x}</span>`).join(''));
 $('prio').innerHTML=road.concat(later.map(x=>[x])).map(([t],i)=>`<label for="p${i}"><input type="checkbox" id="p${i}" value="${t}">${t}</label>`).join('');
