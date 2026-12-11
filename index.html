@@ -2,7 +2,7 @@
 <html lang="es-AR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src https://formsubmit.co https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://www.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.com.ar https://www.googleadservices.com; media-src 'self'; connect-src https://formsubmit.co https://cloudflareinsights.com https://www.googletagmanager.com https://googleads.g.doubleclick.net https://www.google.com https://www.google.com.ar https://www.googleadservices.com; frame-src https://td.doubleclick.net https://bid.g.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rutavia | Ruteo, app del chofer y prueba de entrega para pymes de transporte</title>
@@ -559,7 +559,8 @@ form.addEventListener('submit',async e=>{
   if(FORM_TO.startsWith('__')){
     const lines=['Hola, quiero conocer Rutavia.','Nombre: '+data.nombre,'Email: '+data.email];
     [['Empresa','empresa'],['Teléfono','telefono'],['País','pais'],['Vehículos','vehiculos'],['Rubro','rubro'],['Necesito primero','prioridades'],['Hoy','mensaje']].forEach(([l,k])=>{if(data[k])lines.push(l+': '+data[k])});
-    location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'));return}
+    const go=()=>{location.href='https://wa.me/'+WA+'?text='+encodeURIComponent(lines.join('\n'))};
+    if(window.rutaviaConversion){window.rutaviaConversion(go)}else{go()}return}
   send.disabled=true;send.textContent='Enviando…';
   try{
     const r=await fetch('https://formsubmit.co/ajax/'+FORM_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
@@ -579,6 +580,26 @@ form.addEventListener('submit',async e=>{
 }
 </script>
 
+<!-- Google Ads: mide clics a WhatsApp (conversión "Clic a WhatsApp") -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18623372298"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}
+gtag('js',new Date());gtag('config','AW-18623372298');
+(function(){
+  var SEND_TO='AW-18623372298/36WSCNHflsodEIq4qLBF';
+  // Registra la conversión y después sigue (o sigue igual a los 800 ms si Google no responde).
+  window.rutaviaConversion=function(next){
+    var done=false,fin=function(){if(!done){done=true;if(next)next()}};
+    try{gtag('event','conversion',{send_to:SEND_TO,transport_type:'beacon',event_callback:fin})}catch(e){}
+    setTimeout(fin,800);
+  };
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');
+    if(a)window.rutaviaConversion();
+  },true);
+})();
+</script>
+<!-- End Google Ads -->
 <!-- Cloudflare Web Analytics (sin cookies) --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "0416d04a17804feba312c28c8bfab6f6"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
